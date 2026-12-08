@@ -10,37 +10,37 @@
 /* VOICE: friendly field guide for 13 friends on an island, quick to scan on a phone in the sun.
    IDEA: a ferry ticket stub that unfolds into the day's run sheet.
    PICTURE: the day's schedule itself, with big hanging times and a tide-line rail.
-   COLOUR and TYPE: deep Siquijor sea teal fields, sand cards, one sunset coral accent. Gabarito titles, Figtree body.
+   COLOUR and TYPE: Easybet palette, dark gray #212322, yellow #FFD602 headers, blue #18C2E8, pink #F0629C accents. Gabarito titles, Figtree body.
    LAYOUT: ticket header, day tabs, run sheet, then packing, rooms and contacts bands. */
-:root{color-scheme:light dark;
---bg:light-dark(#f3f7f6,#06161b);--sea:light-dark(#0b5563,#0b3a44);--sea2:light-dark(#0e6e74,#12545d);
---card:light-dark(#ffffff,#0d252c);--ink:light-dark(#10282e,#e6f1ef);--mut:light-dark(#53686d,#9bb4b4);
---line:light-dark(#d9e5e3,#1d3a41);--coral:#ff6a48;--sun:#f6b73c;--chip:light-dark(#e6f1ef,#14343c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#212322;--sea:#FFD602;--sea2:#18C2E8;
+--card:#2c2e2d;--ink:#f2f2ef;--mut:#b3b6b4;
+--line:#3c3f3d;--coral:#F0629C;--sun:#FFD602;--chip:#3a3c3b}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 a{color:inherit}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:980px;margin:0 auto}
-header{background:var(--sea);color:#eaf6f4;position:relative;overflow:hidden}
+header{background:var(--sea);color:#212322;position:relative;overflow:hidden}
 header .band{padding-bottom:0}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
-h1{font-size:clamp(36px,7vw,56px);font-weight:800}
+h1{font-size:clamp(36px,7vw,56px);font-weight:800;color:#212322}
 .sub{opacity:.85;margin:8px 0 0;font-size:17px}
 .isle{width:150px;height:110px}
-.ticket{margin-top:22px;background:#f7f1e6;color:#13292e;border-radius:14px 14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.ticket{margin-top:22px;background:#212322;color:#f2f2ef;border-radius:14px 14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
 .ticket>div{padding:14px 16px}
-.ticket>div+div{border-left:2px dashed #cdbfa6}
+.ticket>div+div{border-left:2px dashed #FFD602}
 .ticket b{display:block;font:800 20px Gabarito,sans-serif;white-space:nowrap}
-.ticket span{font-size:13px;color:#5d5544}
+.ticket span{font-size:13px;color:#b3b6b4}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1080px;margin:0 auto}
-.tabs a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--mut)}
-.tabs a[aria-current=true]{background:var(--sea2);color:#fff}
+.tabs a{flex:none;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:6px;color:#f2f2ef;background:var(--chip)}
+.tabs a[aria-current=true]{background:#FFD602;color:#212322}
 .tabs a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .dayhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:18px}
-.dayhead h2{font-size:clamp(28px,5vw,40px)}
+.dayhead h2{font-size:clamp(28px,5vw,40px);color:#FFD602}
 .toggle{display:flex;background:var(--chip);border-radius:999px;padding:4px}
 .toggle button{border:0;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;padding:8px 14px;border-radius:999px;min-height:40px;cursor:pointer}
 .toggle button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0003}
@@ -52,31 +52,31 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .time{text-align:right;font:800 17px Gabarito,sans-serif;padding-top:14px;white-space:nowrap}
 .time small{display:block;font:500 12px Figtree,sans-serif;color:var(--mut)}
 .dot{position:absolute;left:79px;top:19px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--sea2)}
-.stop.work .dot{border-color:#f6b73c}
-.work .tag{background:#f6b73c33;color:light-dark(#7a5300,#f6d48a)}
+.stop.work .dot{border-color:#FFD602}
+.work .tag{background:#FFD60233;color:#ffe566}
 .stop.meal .dot{border-color:var(--coral)}
-.stop.next .dot{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 6px #ff6a4833}
+.stop.next .dot{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 6px #F0629C33}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stop.next .card{border-color:var(--coral)}
 .card h3{font-size:19px;font-weight:600;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .tag{font:600 12px Figtree,sans-serif;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut)}
-.meal .tag{background:#ff6a4822;color:light-dark(#b23a1e,#ffad98)}
+.meal .tag{background:#F0629C22;color:#ff9cc4}
 .note{margin:6px 0 0;color:var(--ink)}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{font-size:13px;padding:6px 10px;border-radius:8px;background:var(--chip);white-space:nowrap}
 .chip.tel{text-decoration:none;font-weight:600;border:1px solid var(--line)}
-.chip.map{text-decoration:none;background:var(--sea2);color:#fff;font-weight:600}
-.try{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#fff4e8,#2a1d14);font-size:15px}
-.try b{color:light-dark(#b23a1e,#ffad98)}
+.chip.map{text-decoration:none;background:var(--sea2);color:#212322;font-weight:600}
+.try{margin-top:10px;padding:10px 12px;border-radius:10px;background:#34301a;font-size:15px}
+.try b{color:#F0629C}
 details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 summary{cursor:pointer;font-weight:600;color:var(--sea2);min-height:32px;display:flex;align-items:center}
-:root[data-theme=dark] summary{color:#7fd1cb}
+:root[data-theme=dark] summary{color:#18C2E8}
 dl{margin:6px 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
 dt{color:var(--mut)}dd{margin:0}
 .theme{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:20px}.theme p{margin:4px 0 0}
-.workbox{border-color:#f6b73c;border-width:2px}.wspot{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.wspot p{margin:4px 0 0;font-size:15px}
+.workbox{border-color:#FFD602;border-width:2px}.wspot{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.wspot p{margin:4px 0 0;font-size:15px}
 .bring{margin-top:10px;font-size:15px;color:var(--mut)}.bring b{color:var(--ink);font-weight:600}
-.inn{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}.inn a{color:#eaf6f4}.inn .go{background:#f6b73c;color:#13292e;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.inn{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}.inn a{color:#212322}.inn .go{background:#212322;color:#ffffff;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .alt{margin-top:10px;font-size:14px;border-left:3px solid var(--sun);padding-left:10px;color:var(--mut)}
 .alt b{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
@@ -92,7 +92,7 @@ dt{color:var(--mut)}dd{margin:0}
 .contacts li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .contacts a{white-space:nowrap;font-weight:600}
 .small{font-size:13px;color:var(--mut)}
-h2.sec{font-size:clamp(26px,4vw,34px);margin-bottom:16px}
+h2.sec{font-size:clamp(26px,4vw,34px);margin-bottom:16px;color:#FFD602}
 @media(max-width:600px){.isle{width:96px;height:72px}.ticket b{font-size:16px}.ticket>div{padding:12px 10px}
  .run::before{left:62px}.stop{grid-template-columns:52px minmax(0,1fr);gap:22px}.dot{left:57px}.time{font-size:15px}
  .dayhead{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}
@@ -109,13 +109,13 @@ h2.sec{font-size:clamp(26px,4vw,34px);margin-bottom:16px}
     <div class="inn"><span><b>Golden Sunset Inn</b>, Lala-o, San Juan</span><a href="tel:+639505177395">+63 950 517 7395</a><a href="tel:+639536239225">+63 953 623 9225</a><span>goldentesnus@gmail.com</span><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Sunset+Inn+Siquijor&amp;query_place_id=ChIJIeczVvI_qzMROx39jsvCafo" target="_blank" rel="noopener">Open inn in Google Maps</a></div>
    </div>
    <svg class="isle" viewBox="0 0 150 110" aria-hidden="true">
-    <circle cx="112" cy="38" r="22" fill="#f6b73c"/>
-    <path d="M0 78 Q40 70 75 78 T150 78 V110 H0Z" fill="#0e6e74"/>
+    <circle cx="112" cy="38" r="22" fill="#F0629C"/>
+    <path d="M0 78 Q40 70 75 78 T150 78 V110 H0Z" fill="#18C2E8"/>
     <path d="M18 80 Q55 40 95 62 Q118 72 132 80Z" fill="#1c8a6e"/>
     <path d="M30 80 Q60 54 92 66 Q110 72 120 80Z" fill="#25a37f"/>
     <path d="M78 64 l-2 -26" stroke="#5b3d22" stroke-width="3" fill="none"/>
     <path d="M76 38 q-12 -4 -20 4 M76 38 q12 -6 20 2 M76 38 q-4 -10 -14 -12 M76 38 q6 -10 16 -10" stroke="#1c8a6e" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M0 92 Q20 86 40 92 T80 92 T120 92 T150 92" stroke="#7fd1cb" stroke-width="2" fill="none" opacity=".6"/>
+    <path d="M0 92 Q20 86 40 92 T80 92 T120 92 T150 92" stroke="#ffffff" stroke-width="2" fill="none" opacity=".7"/>
    </svg>
   </div>
   <div class="ticket" role="group" aria-label="Ferry details">
@@ -155,23 +155,21 @@ const DAYS=[
  ["2:00 PM", "Work: Bucafe (Bukid Cafe) or Luna Libro Café", "work", "Rated 4.0 (982). Hilltop cafe with mountain and sea views, hammocks. Open 7am to 7pm. Reviews say parts of the area have no mobile signal and the afternoon sun hits the cafe directly, so confirm wifi, outlets and a shaded spot for 13 before Friday. Shoes off inside.", "From Drift: about 7km, 25 min. From the inn: about 6km, 20 min (Luna Libro: 600m, 5 min)", "ChIJa78n2es_qzMRA9kyGNISTNA", "Laptop, charger, power bank, extension cord, mobile data", "Empanadas, overload silog, eggs Benedict", "Luna Libro Café (4.7, 600m from the inn): wifi, outlets, aircon, open till 10pm, so the whole 2pm to 7pm shift fits in one place. SHAKA (4.4, across the road): decent wifi per reviews, open till 6pm", "", "Hilltop: a review says parts of the area have no signal, so confirm Bucafe wifi before Friday."],
  ["7:00 PM", "Ride back to the inn, get ready", "travel", "Bucafe closes at 7pm. About 20 min back down to the inn. Shower and change.", "Bucafe to the inn: about 6km, 20 min", "", "Drop laptops at the inn", "", "", "", "San Juan: covered."],
  ["8:15 PM", "CocoRico", "meal", "Dinner, short ride or 15 min walk from the inn. Rated 4.9 (6,688). Beer pong and giant jenga, open till 1am on Fridays. Reservation for 13 is being handled.", "From the inn: about 1km, 5 min, or a 15 min walk", "ChIJ-XeTegA_qzMRDXloaHkj7r0", "Insect repellent, cash or card", "Pizza Margherita, gambas, seafood pasta, amaretto sour", "Habagat Hideaway (4.4, next door): curry, cocktails, open mic. Cash only", "", "San Juan coast: covered."]]},
-{k:'sat',d:'Sat',full:'Saturday, Dec 12',date:'2026-12-12',work:'2:00 to 10:00 PM',t:'Lazi waterfalls, sunset and party night',
+{k:'sat',d:'Sat',full:'Saturday, Dec 12',date:'2026-12-12',work:'2:00 to 10:00 PM',t:'Balete, Lazi, falls, sunset and party night',
  wx:'Forecast (as of Dec 7 evening): clear, high 30°C, low 27°C, 0% rain. Falls and trails can still be slippery, so water shoes help. Small bills all day. Sunset about 5:25pm.',
- oc:'After lunch at Hidden Valley, change into a dry set before riding to Eden for work.',
- om:'Any mix of black, white, beige, earth colors or sunset colors. Swimwear underneath and water shoes for the falls.',
+ oc:'Tourista outfit for breakfast, the Balete Tree and Lazi Church (with a cover-up for the church). Bikini outfit for Cambugahay and Bolo-Bolo. Freshen up at Bolo-Bolo and change for lunch.',
+ om:'Any mix of black, white, beige, earth colors or sunset colors.',
  ow:'Any mix of black, white, beige, earth colors or sunset colors. Swimwear underneath and water shoes for the falls.',
  s:[
- ["7:00 AM", "SHAKA Siquijor", "meal", "Breakfast, right across the road. Rated 4.4 (728). Open 7am to 6pm. Order as soon as you sit down, 13 orders take a while.", "From the inn: across the road, about 80m", "ChIJbeeX6jk_qzMRxVVn3F25-sE", "Day bag: swimwear, towel, phone pouch, a dry set of clothes for the afternoon. Laptop, charger and power bank in a dry bag, since you go straight to work after lunch", "Smoothie bowls (berry bowl), mahi-mahi bowl, iced coffee, sweet potato fries", "Luna Libro Café (4.7, 600m): banana matcha latte, opens 7am, takes cards. Tawhay Resto Cafe (4.1, next door): mixed reviews, some say best coffee on the island", "", "San Juan: Globe, Smart and DITO all cover the area. Reviewers say SHAKA wifi is decent."],
- ["7:30 AM", "Ride to Lazi", "travel", "About 22km along the coast road, 45 to 55 min as a group. Ride together and keep the slowest rider in front.", "SHAKA to Cambugahay: about 22km, 45 to 55 min", "", "Water, full tank, phone holder, sunscreen", "", "", "", ""],
- ["8:15 AM", "Cambugahay Falls", "falls", "Rated 4.4 (4,515). Opens 8am, so you're there before most tour groups. About 1 hour 15 min. Four tiers, so go past the main pool to the upper ones. Entry, each swing and parking are paid separately.", "From SHAKA: about 22km, 45 to 55 min. From the inn: about 22km, 45 to 55 min", "ChIJn1zLoigjqzMR40KNXYJk7b0", "Small bills for entry, swings, CR, parking. Phone pouch, towel", "", "", "", "Lazi inland: covered, but signal varies."],
- ["9:40 AM", "Laga-an Falls", "falls", "About 10 min ride from Cambugahay. Rated 4.6 (177). 50 pesos entry plus parking. A guide comes with you, pay what you like. Rock slide and free rope swings, usually quieter than Cambugahay.", "From Cambugahay: about 2.5km, 10 min. From the inn: about 20km, 50 min", "ChIJ25vunoI9qzMRQCa9AHVaauE", "Cash to tip the guide", "", "", "", "Lazi inland: signal varies."],
- ["10:30 AM", "Cabugsayan Falls", "falls", "About 5 min from Laga-an. Rated 4.3 (147). About 50 pesos entry. Bamboo raft ride with two guides, donation basis (about ₱100). Free rope swing.", "From Laga-an: about 1km, 5 min. From the inn: about 20km, 50 min", "ChIJdfuVGvs9qzMRBIGIwWzwdWk", "Cash donation for the raft guides", "", "", "", "Lazi inland: signal varies."],
- ["11:00 AM", "Bolo-Bolo Cold Spring", "falls", "About 10 min from Cabugsayan. Rated 4.4 (93). Free entry, open 24 hours. Crystal clear, cold and shallow, a quick 30 min dip. A bit tricky to find, so follow the map pin. Tables for rent about ₱100 to ₱300 if needed.", "From Cabugsayan: about 2km, 10 min. From the inn: about 21km, 50 min", "ChIJ002xof4jqzMRTqe_iXB_Fm4", "Towel, phone pouch, small cash", "", "", "", "Lazi inland: signal varies."],
- ["11:40 AM", "Lazi Church and Convent", "sight", "About 10 min from Bolo-Bolo. Rated 4.6 (854). Open 7am to 5pm. Quick visit, about 20 min. The convent museum is across the street (about 30 pesos). It's an active church, so keep it respectful.", "From Bolo-Bolo: about 3.5km, 10 min. From the inn: about 22km, 50 min", "ChIJf4zyZjsjqzMR6u1B6VxQnsY", "Shawl or cover-up, about 30 pesos for the convent", "", "", "", "Lazi town: covered. A reviewer at Segunda's Cafe, about 4km east, says zero cell signal there."],
- ["12:15 PM", "Old Enchanted Balete Tree", "sight", "About 20 min west, on the way back. Rated 4.2 (3,223). 50 pesos with the fish spa. Cheap souvenirs here if anyone wants some.", "From Lazi Church: about 9km, 20 min. From the inn: about 14km, 30 min", "ChIJrze_-Ig8qzMRCp6oSjPlVnM", "50 pesos entry", "Avocado ice cream", "", "", "Not confirmed."],
- ["12:35 PM", "Hidden Valley Bar & Resto or Firefly Treehouse Cafe", "meal", "Hidden Valley: about 5 min from the Balete Tree. Rated 4.9 (511). Open Sat 11:30am to 8pm. Message ahead for 13. Firefly: rated 5.0 (408), but Google lists it as open Tue to Thu only, so it's closed on Saturday.", "From the Balete Tree: about 800m, 5 min. From the inn: about 15km, 30 min", "ChIJvy5G5cU9qzMR3H5I4yj4P1k", "Dry set of clothes to change into, cash", "Hidden Valley: laksa, beef rendang, gado-gado, bibimbap, kalamansi juice", "NekNek Pinktastic Bistro (4.9, about 800m): burgers, curry, open till 7pm", "", "Hilly area: not confirmed."],
- ["1:30 PM", "Work: Eden Coworking", "work", "Ride about 20 to 25 min from Hidden Valley, on the way back to San Juan, so no need to go back to the inn. Rated 5.0 (226). Open 24 hours, fast internet, aircon, private room for calls, free coffee and tea. A reviewer paid ₱465 for 5 hours in the shared area. Ask ahead if they can seat 13. Work here until about 4:40pm, then ride to Mai Tai.", "From Hidden Valley: about 10km, 20 to 25 min. From the inn: about 4km, 10 min", "ChIJfdCeTS4_qzMRO9zg-OsoNyk", "Laptop, charger, power bank (brought from the morning)", "Free coffee and tea", "Luna Libro Café (4.7, 600m from the inn) or K Sip Lounge (4.4, 350m from the inn) if Eden is full", "", "Coworking wifi, reviewers say fast and reliable. Tubod: covered."],
- ["5:00 PM", "Work and sunset: Mai Tai Beach Bar", "sunset", "About 20 min north of Eden. Rated 4.7 (266). Open 11am to 11pm. Sunset is around 5:25pm. Wifi not confirmed, so use your own data here. 2-for-1 happy hour. Work spot nearby: K Sip Lounge (4.4, about 10 min back toward the inn), reliable wifi, open 24/7. Reservation for 13 is being handled.", "From Eden: about 7km, 20 min. From the inn: about 2.5km, 10 min", "ChIJt_LwCkw_qzMRGIZG_EeExjA", "Laptop, power bank, pocket wifi, sunglasses", "Mango shake (best on the island per reviews), beef burger, 2-for-1 cocktails", "K Sip Lounge (4.4, 350m from the inn): reliable wifi, sockets, aircon, sunset view, open 24/7", "", "San Juan coast: covered. Wifi not confirmed."],
+ ["7:00 AM", "SHAKA Siquijor", "meal", "Breakfast, right across the road. Rated 4.4 (728). Open 7am to 6pm. Order as soon as you sit down, 13 orders take a while.", "From the inn: across the road, about 80m", "ChIJbeeX6jk_qzMRxVVn3F25-sE", "Day bag: swimwear, towel, phone pouch, water shoes, a dry set of clothes for lunch and work. Laptop, charger and power bank in a dry bag, since you go to work after lunch", "Smoothie bowls (berry bowl), mahi-mahi bowl, iced coffee, sweet potato fries", "Luna Libro Café (4.7, 600m): banana matcha latte, opens 7am, takes cards. Tawhay Resto Cafe (4.1, next door): mixed reviews, some say best coffee on the island", "", "San Juan: Globe, Smart and DITO all cover the area. Reviewers say SHAKA wifi is decent."],
+ ["7:30 AM", "Ride to Lazi", "travel", "About 14km along the coast road to the Balete Tree, about 30 min as a group. Ride together and keep the slowest rider in front.", "SHAKA to the Balete Tree: about 14km, 30 min", "", "Water, full tank, phone holder, sunscreen", "", "", "", ""],
+ ["8:00 AM", "Old Enchanted Balete Tree", "sight", "First stop, as Dana suggested. Rated 4.2 (3,223). Open 6am to 6pm. 50 pesos with the fish spa. Quieter early in the morning. Cheap souvenirs here if anyone wants some. About 20 min.", "From SHAKA: about 14km, 30 min. From the inn: about 14km, 30 min", "ChIJrze_-Ig8qzMRCp6oSjPlVnM", "50 pesos entry", "Avocado ice cream", "", "", "Lazi and San Juan border: not confirmed."],
+ ["8:40 AM", "Lazi Church and Convent", "sight", "About 20 min east of the Balete Tree. Rated 4.6 (854). Open 7am to 5pm. Quick visit, about 20 min. The convent museum is across the street (about 30 pesos). It's an active church, so keep it respectful.", "From the Balete Tree: about 9km, 20 min. From the inn: about 22km, 50 min", "ChIJf4zyZjsjqzMR6u1B6VxQnsY", "Shawl or cover-up, about 30 pesos for the convent", "", "", "", "Lazi town: covered. A reviewer at Segunda's Cafe, about 4km east, says zero cell signal there."],
+ ["9:10 AM", "Cambugahay Falls", "falls", "About 10 min from Lazi Church. Rated 4.4 (4,515). Opens 8am. About 1 hour 15 min. Four tiers, so go past the main pool to the upper ones. Entry, each swing and parking are paid separately.", "From Lazi Church: about 2km, 10 min. From the inn: about 22km, 50 min", "ChIJn1zLoigjqzMR40KNXYJk7b0", "Small bills for entry, swings, CR, parking. Phone pouch, towel", "", "", "", "Lazi inland: covered, but signal varies."],
+ ["10:35 AM", "Bolo-Bolo Cold Spring", "falls", "About 5 min from Cambugahay. Rated 4.4 (93). Free entry, open 24 hours. Crystal clear and cold, a good spot to freshen up and change for lunch. A bit tricky to find, so follow the map pin. Tables for rent about ₱100 to ₱300 if needed.", "From Cambugahay: about 1.5km, 5 min. From the inn: about 21km, 50 min", "ChIJ002xof4jqzMRTqe_iXB_Fm4", "Towel, phone pouch, dry clothes for lunch, small cash", "", "", "", "Lazi inland: signal varies."],
+ ["11:35 AM", "Hidden Valley Bar & Resto or Firefly Treehouse Cafe", "meal", "Hidden Valley: about 20 min from Bolo-Bolo, near the Balete Tree. Rated 4.9 (511). Open Sat 11:30am to 8pm. Message ahead for 13. Firefly: rated 5.0 (408), but Google lists it as open Tue to Thu only, so it's closed on Saturday.", "From Bolo-Bolo: about 8.5km, 20 min. From the inn: about 15km, 30 min", "ChIJvy5G5cU9qzMR3H5I4yj4P1k", "Cash", "Hidden Valley: laksa, beef rendang, gado-gado, bibimbap, kalamansi juice", "NekNek Pinktastic Bistro (4.9, near Hidden Valley): burgers, curry, open till 7pm", "", "Hilly area: not confirmed."],
+ ["1:20 PM", "Ride to San Juan", "travel", "About 30 min. Get there before work starts at 2pm.", "Hidden Valley to San Juan: about 15km, 30 min", "", "Laptop, charger, power bank (brought from the morning)", "", "", "", "San Juan: covered."],
+ ["2:00 PM", "Work and sunset: Mai Tai or K Sip Lounge", "sunset", "Mai Tai: about 10 min north of the inn. Rated 4.7 (266). Open 11am to 11pm. Wifi not confirmed, so use your own data. 2-for-1 happy hour. K Sip Lounge: must try, new cafe 350m from the inn with sunset pods. Reviewers say reliable wifi, sockets, aircon, open 24/7. Sunset is around 5:25pm. Reservation for 13 is being handled.", "From Hidden Valley: about 15km, 30 min. From the inn: Mai Tai about 2.5km, 10 min. K Sip about 350m", "ChIJt_LwCkw_qzMRGIZG_EeExjA", "Laptop, charger, power bank, pocket wifi, sunglasses", "Mai Tai: mango shake (best on the island per reviews), beef burger, 2-for-1 cocktails. K Sip: Spanish latte, salted caramel latte", "Luna Libro Café (4.7, 600m from the inn): wifi, aircon, outlets, open till 10pm. Eden Coworking (5.0, about 4km): fast internet, open 24 hours", "", "San Juan coast: covered. Mai Tai wifi not confirmed. K Sip wifi reliable per reviews."],
  ["7:00 PM", "Aroi Makmak Thai Station", "meal", "Dinner on the water, about 10 min south of Mai Tai. Rated 4.6 (1,040). Open till 9:30pm. Wifi not confirmed. Reserve for 13. Work spot nearby: Enchantead Cafe (about 10 min north), high-speed wifi, open till 10pm.", "From Mai Tai: about 4km, 10 min. From the inn: about 1.5km, 5 min", "ChIJE-9gIiE_qzMRFI9CVThcvXI", "Insect repellent, pocket wifi", "Massaman curry, pork pouches, papaya salad, glazed pork ribs, crispy pork belly, mango sticky rice", "K.R Chicken Inasal (4.5, next door to the inn): inasal with unlimited rice, about ₱180, open till 9pm", "", "San Juan coast: covered. Wifi not confirmed."],
  ["9:00 PM", "JJ's Backpackers Village", "night", "About 10 min from Aroi Makmak. Saturday party night, 20 pesos entry, open till 11pm. Drinks only, reviews say food is slow. About 1.5km back to the inn. Work spot nearby: Enchantead Cafe, about 220m away, high-speed wifi, open till 10pm. Reservation for 13 is being handled.", "From Aroi Makmak: about 3km, 10 min. From the inn: about 1.5km, 5 min", "ChIJvQysrPAWqzMRoufMofXVBRs", "Small cash, ID", "Drinks only", "", "", "Wifi is for guests only, and a reviewer says mobile signal is weak there."]]},
 {k:'sun',d:'Sun',full:'Sunday, Dec 13',date:'2026-12-13',work:'2:00 to 10:00 PM',t:'Snorkel, Paliton, Runik sunset and the Christmas party',
@@ -210,7 +208,7 @@ function render(){
  tabs.innerHTML=DAYS.map(x=>`<a href="#${x.k}" aria-current="${x.k===k}">${x.d} <span class="small" style="color:inherit;opacity:.8">${x.full.split(', ')[1]}</span></a>`).join('')+'<a href="#pack-h" aria-current="false">Packing</a>';
  let next=-1;if(D.date===localDate()){const n=new Date(),now=n.getHours()*60+n.getMinutes();next=D.s.findIndex(s=>toMin(s[0])+45>=now)}
  day.innerHTML=`<div class="dayhead"><div><p class="small" style="margin:0 0 4px">${esc(D.full)}</p><h2>${esc(D.t)}</h2></div></div>
- <div class="wx"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="#f6b73c"/><path d="M9 24h13a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4 4 0 0 0-2 9z" fill="#9bb4b4"/></svg><span>${esc(D.wx)}</span></div>
+ <div class="wx"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="#FFD602"/><path d="M9 24h13a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4 4 0 0 0-2 9z" fill="#9bb4b4"/></svg><span>${esc(D.wx)}</span></div>
  <div class="theme"><b>Outfit colors</b> <span class="small">(no strict theme)</span><p>${esc(D.om)}</p>${D.oc?`<p style="margin-top:8px"><b>Outfit change:</b> ${esc(D.oc)}</p>`:''}</div>
  ${D.work?`<div class="theme workbox"><b>Work hours: ${esc(D.work)}</b> <span class="small">Work spots are in each stop's notes</span></div>`:''}
  <ol class="run">${D.s.map((s,i)=>{const[t,n,ty,no,dist,pid,ess,tr,alt,fit,sig]=s;const[hm,ap]=t.split(' ');
