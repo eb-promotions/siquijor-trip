@@ -245,15 +245,22 @@ function renderResv(){const box=document.getElementById('resv');const done=RESV.
  box.innerHTML=RESV.map(([k,n,w,t])=>`<li><label class="resv" style="margin:0"><input type="checkbox" data-r="${k}" ${isOn(k)?'checked':''}><span><b>${esc(n)}</b><br><span class="small">${esc(w)}</span>${byLine(k)}</span></label>${/^\+/.test(t)?`<a href="tel:${t.replace(/\s/g,'')}">${esc(t)}</a>`:`<span class="small">${esc(t)}</span>`}</li>`).join('')}
 function refresh(){render();renderResv()}
 function stamp(){return new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
+let busy=0,wseq=0;
 async function pull(){
  if(!API){RD=store.get('sq-resv2',{});return refresh()}
- try{const r=await fetch(API,{cache:'no-store'});const j=await r.json();if(j.ok){RD=j.data||{};refresh()}}catch(e){}
+ if(busy)return;const seq=wseq;
+ try{const r=await fetch(API+'?t='+Date.now(),{cache:'no-store'});const j=await r.json();
+  if(j.ok&&!busy&&seq===wseq){RD=j.data||{};refresh()}}catch(e){}
 }
 async function save(k,reserved,by){
  RD[k]={reserved,by:reserved?by:'',at:reserved?stamp():''};refresh();
  if(!API){store.set('sq-resv2',RD);return}
- try{const r=await fetch(API,{method:'POST',body:JSON.stringify({key:k,reserved,by})});const j=await r.json();if(j.ok){RD=j.data||RD;refresh()}else throw 0}
- catch(e){document.getElementById('resvc').textContent='Could not save, check your signal and try again';pull()}
+ busy++;wseq++;
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({key:k,reserved,by})});const j=await r.json();
+  if(j.ok&&j.data){const mine=RD[k];RD=j.data;if(busy>1)RD[k]=mine}}
+ catch(e){}
+ finally{busy--;}
+ if(!busy){refresh();setTimeout(()=>{wseq++;pull()},1500)}
 }
 let pending=null;const dlg=document.getElementById('who');
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.r;if(!k)return;
