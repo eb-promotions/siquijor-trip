@@ -231,9 +231,10 @@ function render(){
  if(bf){document.getElementById('pack-h').textContent=pk?'Expenses and Packing':'Reservations and Contacts';document.querySelector('#before .pack').hidden=!pk;document.getElementById('expsum').hidden=!pk;document.getElementById('pay').hidden=!pk;document.querySelectorAll('#before .contacts').forEach(b=>b.hidden=pk)}
 const k=current(),D=DAYS.find(x=>x.k===k);
  tabs.innerHTML=DAYS.map(x=>`<a href="#${x.k}" aria-current="${!tk&&!bf&&x.k===k}">${x.d} <span class="small" style="color:inherit;opacity:.8">${x.full.split(', ')[1]}</span></a>`).join('')+`<a href="#tickets" aria-current="${tk}">Tickets</a>`+`<a href="#packing" aria-current="${pk}">Expenses and Packing</a><a href="#contacts" aria-current="${ct}">Reservations and Contacts</a>`;
- if(tk){day.innerHTML=tixHTML();return}
+ if(tk){if(day.dataset.v!=='tix'){day.innerHTML=tixHTML();day.dataset.v='tix'}return}
+ day.dataset.v='';
  if(bf)return;
- let next=-1;if(D.date===localDate()){const n=new Date(),now=n.getHours()*60+n.getMinutes();next=D.s.findIndex(s=>toMin(s[0])+45>=now)}
+ let next=nextIdx(D);lastNext=k+':'+next;
  day.innerHTML=`<div class="dayhead"><div><p class="small" style="margin:0 0 4px">${esc(D.full)}</p><h2>${esc(D.t)}</h2></div></div>
  <div class="wx"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="#FFD602"/><path d="M9 24h13a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4 4 0 0 0-2 9z" fill="#9bb4b4"/></svg><span>${esc(D.wx)}</span></div>
  <div class="theme"><b>Outfit colors</b> <span class="small">(no strict theme)</span><p>${esc(D.om)}</p>${D.oc?`<p style="margin-top:8px"><b>Outfit change:</b> ${esc(D.oc)}</p>`:''}</div>
@@ -311,7 +312,13 @@ function renderPay(){const box=document.getElementById('pay');if(!box)return;con
   return `<details class="payp" data-n="${esc(n)}"${payOpen.has(n)?' open':''}><summary><b>${esc(n)}</b><span class="pill${all?' ok':''}">${all?'All paid':peso(left)+' left'}</span></summary><div class="body">${PAYNOTE[n]?`<p class="small" style="margin:0 0 6px">${esc(PAYNOTE[n])}</p>`:''}${it.map(([k,_,l,a])=>`<label class="resv payi"><input type="checkbox" data-p="${k}" ${isOn(k)?'checked':''}><span>${esc(l)}<b>${peso(a)}</b>${isOn(k)&&RD[k].at?`<span class="resvby">Paid · ${esc(RD[k].at)}</span>`:''}</span></label>`).join('')}</div></details>`}).join('')}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('payp')){d.open?payOpen.add(d.dataset.n):payOpen.delete(d.dataset.n)}},true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.p;if(!k)return;save(k,e.target.checked,'Paid')});
-function refresh(){render();renderResv();renderPay()}
+let lastNext='';
+function nextIdx(D){if(D.date!==localDate())return -1;const n=new Date(),now=n.getHours()*60+n.getMinutes();return D.s.findIndex(s=>toMin(s[0])+45>=now)}
+function syncTicks(){document.querySelectorAll('#day input[data-r]').forEach(i=>{const k=i.dataset.r;i.checked=isOn(k);const sp=i.nextElementSibling;if(!sp)return;const old=sp.querySelector('.resvby');if(old)old.remove();if(isOn(k))sp.insertAdjacentHTML('beforeend',byLine(k))})}
+function refresh(){renderResv();renderPay();
+ const h=location.hash;if(h==='#tickets'||h==='#packing'||h==='#contacts')return;
+ const k=current(),D=DAYS.find(x=>x.k===k);if(!day.innerHTML||day.dataset.v==='tix'||lastNext!==k+':'+nextIdx(D))return render();
+ syncTicks()}
 function stamp(){return new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 let busy=0,wseq=0;
 async function pull(){
