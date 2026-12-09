@@ -85,6 +85,7 @@ dt{color:var(--mut)}dd{margin:0}
 .pack label{display:flex;gap:10px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);cursor:pointer}
 .pack input{width:20px;height:20px;accent-color:var(--coral);flex:none}
 .pack input:checked+span{text-decoration:line-through;color:var(--mut)}
+.pack .own{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.pack .own label{flex:1;border-bottom:0}.pack .rm{background:none;border:0;color:var(--mut);font-size:22px;min-width:40px;min-height:40px;cursor:pointer}.ownf{display:flex;gap:8px;margin:12px 0 4px}.ownf input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);padding:0 10px;font:16px Figtree,sans-serif}.ownf button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#FFD602;color:#212322;font:600 15px Figtree,sans-serif;cursor:pointer}
 .prog{height:8px;border-radius:8px;background:var(--chip);overflow:hidden;margin:4px 0 10px}
 .prog i{display:block;height:100%;background:var(--coral);transition:width .3s}
 .rooms li,.contacts li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
@@ -134,7 +135,7 @@ dialog#who{border:1px solid var(--line);border-radius:14px;background:var(--card
  <section class="band" style="padding-top:0"><div class="wrap">
   <h2 class="sec" id="pack-h">Before you leave</h2>
   <div class="grid">
-   <div class="box pack"><h3>Packing check</h3><div class="prog"><i id="bar"></i></div><div id="pack"></div><p class="small">Ticks stay on this phone only.</p></div>
+   <div class="box pack"><h3>Packing check</h3><div class="prog"><i id="bar"></i></div><div id="pack"></div><form id="ownf" class="ownf"><input id="owni" maxlength="80" placeholder="Add your own item" aria-label="Add your own packing item"><button>Add</button></form><p class="small">Your ticks and added items stay on this phone only. No one else sees them.</p></div>
    <div class="box contacts"><h3>Reservations</h3><p class="small" style="margin:0 0 8px">Book all of these in advance: 13 people, 11 for Drift. <span id="resvc"></span>. <span id="resvnote"></span></p><ul id="resv"></ul></div>
    <div class="box contacts"><h3>Numbers to save</h3><ul id="contacts"></ul></div>
   </div>
@@ -243,10 +244,15 @@ function render(){
   ${sig?`<div class="bring"><b>Signal:</b> ${esc(sig)}</div>`:''}
   ${rs?`<label class="resv"><input type="checkbox" data-r="${rs[0]}" ${isOn(rs[0])?'checked':''}><span>${esc(rs[1])}${byLine(rs[0])}</span></label>`:''}</div></li>`}).join('')}</ol>`;
 }
-function renderPack(){const done=store.get('sq-pack',{});const box=document.getElementById('pack');
- box.innerHTML=PACK.map((p,i)=>`<label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(p)}</span></label>`).join('');
- const upd=()=>{const n=Object.values(done).filter(Boolean).length;document.getElementById('bar').style.width=(n/PACK.length*100)+'%'};upd();
- box.onchange=e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;store.set('sq-pack',done);upd()};}
+function renderPack(){const done=store.get('sq-pack',{});let own=store.get('sq-pack-own',[]);const box=document.getElementById('pack');
+ const draw=()=>{box.innerHTML=PACK.map((p,i)=>`<label><input type="checkbox" data-i="${i}" ${done[i]?'checked':''}><span>${esc(p)}</span></label>`).join('')+own.map((o,j)=>`<div class="own"><label><input type="checkbox" data-o="${j}" ${o.d?'checked':''}><span>${esc(o.t)}</span></label><button type="button" class="rm" data-rm="${j}" aria-label="Remove ${esc(o.t)}">×</button></div>`).join('');upd()};
+ const upd=()=>{const n=Object.values(done).filter(Boolean).length+own.filter(o=>o.d).length;document.getElementById('bar').style.width=(n/(PACK.length+own.length)*100)+'%'};
+ const saveOwn=()=>store.set('sq-pack-own',own);
+ box.onchange=e=>{const t=e.target;if(t.dataset.i!=null){done[t.dataset.i]=t.checked;store.set('sq-pack',done);upd()}else if(t.dataset.o!=null){own[t.dataset.o].d=t.checked;saveOwn();upd()}};
+ box.onclick=e=>{const r=e.target.closest('[data-rm]');if(!r)return;own.splice(+r.dataset.rm,1);saveOwn();draw()};
+ const f=document.getElementById('ownf'),inp=document.getElementById('owni');
+ f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;own.push({t:v.slice(0,80),d:false});saveOwn();inp.value='';draw()};
+ draw();}
 document.getElementById('contacts').innerHTML=CONTACTS.map(([n,t])=>`<li><span>${esc(n)}</span>${/^\+/.test(t)?`<a href="tel:${t.replace(/\s/g,'')}">${esc(t)}</a>`:`<span class="small">${esc(t)}</span>`}</li>`).join('');
 function renderResv(){const box=document.getElementById('resv');const done=RESV.filter(x=>isOn(x[0])).length;document.getElementById('resvc').textContent=done+' of '+RESV.length+' done';
  document.getElementById('resvnote').textContent=API?'Everyone sees these ticks. Pick who handled it when you tick.':'Ticks stay on this phone until the shared sheet is connected.';
