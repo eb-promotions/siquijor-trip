@@ -214,8 +214,8 @@ function partyHTML(){const P=PARTY;return `<details class="party" open><summary>
 <h4>Trip superlatives</h4><p>${esc(P.awards)}</p></details>`}
 const TAG={work:'Work',meal:'Meal',beach:'Beach',falls:'Water',travel:'Travel',sight:'Sight',sunset:'Sunset',night:'Night out'};
 const PACK=['Valid ID and e-ticket screenshot','Cash in small bills','Cards (debit, credit, etc.)','Laptop and charger','Phone charger and power bank','Extension cord','Mobile data or pocket wifi','Swimwear','Towel','Sunscreen','Cap or hat and sunglasses','Slippers and water shoes','Light jacket or rain jacket','Dry bag or phone pouch','Insect repellent','Personal meds and motion sickness tablets','Toiletries','Playing cards','About 4 outfits in black, white, beige, earth colors or sunset colors'];
-const CONTACTS=[["Motorbike rental (Jeffrey)", "+63 985 076 7386"], ["Golden Sunset Inn", "+63 950 517 7395"], ["Golden Sunset Inn (2nd)", "+63 953 623 9225"], ["SHAKA (Sat breakfast)", "+63 967 100 6361"], ["Drift (Fri lunch)", "+63 945 514 2003"], ["Luna Libro (work spot)", "+63 965 230 1515"], ["K Sip Lounge (work spot)", "+63 962 565 0876"], ["Enchantead Cafe (work spot)", "+63 926 052 0694"], ["CocoRico (Fri dinner)", "+63 915 805 2804"], ["Hidden Valley (Sat lunch)", "+63 966 958 4741"], ["Firefly (Sat lunch other option)", "+63 916 666 3420"], ["Mai Tai (Sat sunset)", "+63 976 138 2296"], ["Voodoo RestoBar (Sat dinner)", "+63 949 806 0696"], ["JJ's (Sat night)", "+63 935 055 3522"], ["Pitogo Cliff (Sun)", "+63 931 105 3877"], ["Runik (Sun sunset)", "+63 935 924 5822"], ["Aroi Makmak (dinner backup)", "+63 956 199 7058"], ["Habagat Hideaway (Mon breakfast)", "+63 929 170 1675"], ["Bucafe, LA Canopée, Bitaog, Bóta, Eden", "No number on Google"]];
-const RESV=[["inn", "Golden Sunset Inn (early bag drop, 11 people)", "Fri 9:30 AM", "+63 950 517 7395"], ["drift", "Drift Kitchen and Bar (9 people)", "Fri lunch, 11:30 AM", "+63 945 514 2003"], ["cocorico", "CocoRico (11 people)", "Fri dinner, 8:15 PM", "+63 915 805 2804"], ["hidden", "Hidden Valley Bar & Resto (11 people)", "Sat lunch, 11:35 AM", "+63 966 958 4741"], ["maitai", "Mai Tai Beach Bar (11 people)", "Sat work and sunset, 2:00 PM", "+63 976 138 2296"], ["dolce", "Voodoo RestoBar (11 people)", "Sat dinner, 6:00 PM", "+63 949 806 0696"], ["jjs", "JJ's Backpackers Village (11 people)", "Sat 9:00 PM", "+63 935 055 3522"], ["lacan", "LA Canopée (11 people)", "Sun lunch, 11:45 AM", "No number on Google, message their page"], ["runik", "RUNIK Beach Club (11 people)", "Sun work and sunset, 4:30 PM", "+63 935 924 5822"], ["bitaog", "Bitaog Restaurant (Christmas party, 11 people)", "Sun dinner, 6:15 PM", "No number on Google, message their page or walk in"]];
+const CONTACTS=[["Motorbike rental (Jeffrey)", "+63 985 076 7386"], ["Golden Sunset Inn", "+63 950 517 7395"], ["Golden Sunset Inn (2nd)", "+63 953 623 9225"], ["SHAKA (Sat breakfast)", "+63 967 100 6361"], ["Drift (Fri lunch)", "+63 945 514 2003"], ["Luna Libro (work spot)", "+63 965 230 1515"], ["K Sip Lounge (work spot)", "+63 962 565 0876"], ["Enchantead Cafe (work spot)", "+63 926 052 0694"], ["CocoRico (Fri dinner)", "+63 915 805 2804"], ["Hidden Valley (Sat lunch)", "+63 966 958 4741"], ["Firefly (Sat lunch other option)", "+63 916 666 3420"], ["Mai Tai (Sat sunset)", "+63 976 138 2296"], ["Voodoo RestoBar (Sat dinner)", "+63 949 806 0696"], ["JJ's (Sat night)", "+63 935 055 3522"], ["Pitogo Cliff (Sun)", "+63 931 105 3877"], ["Runik (Sun sunset)", "+63 935 924 5822"], ["Aroi Makmak (dinner backup)", "+63 956 199 7058"], ["Habagat Hideaway (Mon breakfast)", "+63 929 170 1675"], ["Bitaog (Christmas party)", "+63 977 654 2030"], ["Bucafe, LA Canopée, Bóta, Eden", "No number on Google"]];
+const RESV=[["inn", "Golden Sunset Inn (early bag drop, 11 people)", "Fri 9:30 AM", "+63 950 517 7395"], ["drift", "Drift Kitchen and Bar (9 people)", "Fri lunch, 11:30 AM", "+63 945 514 2003"], ["cocorico", "CocoRico (11 people)", "Fri dinner, 8:15 PM", "+63 915 805 2804"], ["hidden", "Hidden Valley Bar & Resto (11 people)", "Sat lunch, 11:35 AM", "+63 966 958 4741"], ["maitai", "Mai Tai Beach Bar (11 people)", "Sat work and sunset, 2:00 PM", "+63 976 138 2296"], ["dolce", "Voodoo RestoBar (11 people)", "Sat dinner, 6:00 PM", "+63 949 806 0696"], ["jjs", "JJ's Backpackers Village (11 people)", "Sat 9:00 PM", "+63 935 055 3522"], ["lacan", "LA Canopée (11 people)", "Sun lunch, 11:45 AM", "No number on Google, message their page"], ["runik", "RUNIK Beach Club (11 people)", "Sun work and sunset, 4:30 PM", "+63 935 924 5822"], ["bitaog", "Bitaog Restaurant (Christmas party, 11 people)", "Sun dinner, 6:15 PM", "+63 977 654 2030"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const API='https://script.google.com/macros/s/AKfycbxRHkFV76NJxGx23qD_DREvnm4cRQeuNfxhX7L9CXdwj8ZAgTVQX_fYIk2oaIHs3ZzbGw/exec';
@@ -340,7 +340,7 @@ const ORESTS={
  dolce:{name:'Voodoo RestoBar',gmenu:'Voodoo RestoBar Siquijor menu',when:'Sat Dec 12, 6:00 PM',people:P12,shared:true},
  lacan:{name:'LA Canopée',gmenu:'LA Canopee Bar and Restaurant Siquijor menu',when:'Sun Dec 13, 11:45 AM',people:P12,shared:true},
  runik:{name:'RUNIK',gmenu:'RUNIK Beach Club Siquijor menu',when:'Sun Dec 13, 4:30 PM',people:P12,shared:true},
- bitaog:{name:'Bitaog',gmenu:'Bitaog Restaurant Solangon Siquijor menu',when:'Sun Dec 13, 6:15 PM',people:P12,shared:true}};
+ bitaog:{name:'Bitaog',when:'Sun Dec 13, 6:15 PM',people:P12,menu:true,shared:true,info:'Prices from Bitaog\'s menu. Chicken, seafood and pork mains come with rice or fries. Their drinks list wasn\'t on the menu, so drinks go in your notes. Bilao sets and sharing plates are for the whole table, so only one person should add each.'}};
 const okey=(r,n)=>ORESTS[r].key?ORESTS[r].key(n):'order-'+r+'-'+n.toLowerCase();
 const tkey=r=>'order-'+r+'-table';
 const MENU_DRIFT={
@@ -383,18 +383,36 @@ const MENU_HIDDEN={
   ['Island cocktails',[['Rum Coke',145],['Gin Tonic',175],['Spicy Pineapple Margarita',255],['Mystical Margarita',255],['Pina Colada',275],['Hurricane',275],['Tequila Sunset',275],['Mango Daiquiri',285],['Passion Fruit Margarita',295]]],
   ['Pitchers (for sharing)',[['Pitcher Cucumber Lemonade',205],['Pitcher Iced Tea',205]]]],
  dessert:[['Sweet ending',[['Chocobite with ice cream',255],['Mango Flambeé',325],['Passion Fruit Cheesecake with ice cream',350]]]]};
-const MENUS={drift:MENU_DRIFT,maitai:MENU_MAITAI,hidden:MENU_HIDDEN};
+const MENU_BITAOG={
+ main:[['Chicken (with rice or fries)',[['Chicken Inasal',280],['Cebuano Style Chicken Adobo',350],['Chicken Cordon Bleu',350],['Thai Chicken Curry',350],['Chicken Stroganoff',350],['Moroccan Roasted Half Chicken',450]]],
+  ['Seafood (with rice or fries)',[['Boneless Tapa Bangus',350],['Fish Tinola',350],['Shrimp Adobo',350],['Spicy Gingered Shrimp',350],['Squid Curry',350],['Grilled Fish',370]]],
+  ['Pork (with rice or fries)',[['Pork Adobo',350],['Breaded Pork Cutlet',350],['Grilled Pork Steak',380],['Marinated Grilled Pork Chop',390],['2 Piece Grilled Pork Chop',420]]],
+  ['Beef',[['Beef Salpicao with Mushroom',350],['Stir Fry Beef Curry',350],['Beef Goulash with Sourdough Bread',350]]],
+  ['Vegan',[['Hummus with Pita Bread',320],['Sweet and Spicy Tofu',350],['Rice Bowl with Falafel',350],['Falafel Platter',390]]],
+  ['Sizzling plates',[['Chicken or Pork Sisig',320],['Sizzling Squid',350],['Sizzling Gambas',350]]],
+  ['Pasta',[['Spaghetti Carbonara Classic',360],['Vegetarian Pasta',360],['Fettucini Shrimp Alfredo',380],['Seafood Pasta',380],['Spaghetti Aglio Olio',380]]],
+  ['Pizza',[['Margherita Pizza',390],['Hawaiian Pizza',420],['Vegetarian Pizza',420],['Italian Sausage Pizza',440],['Diavolo Pizza',450],['Jalapeno Cheddar Pizza',450],['Quattro Stagioni Pizza',450],['Salami Pizza',450],['Pepperoni Piccante Pizza',450],['Caricato Overload Pizza',480],['Quattro Formaggi Pizza',480],['SSGV Pizza',490]]],
+  ['Burgers & sandwiches',[['BLT Sandwich',280],['Ham and Cheese Panini',290],['Vegie Burger (vegan)',300],['Clubhouse Sandwich',330],['Glamping Burger',350],['Bacon Burger',380]]],
+  ['Handheld bites',[['Vegan Nachos',280],['Quesadilla',290],['Shawarma',310],['SSGV Nachos',310],['Burritos',320],['Tacos',320]]],
+  ['Salads',[['Lyonnaise Salad',320],['Greek Salad',330],['Tuna Salad',350],['Green Salad with Tofu (vegan)',350],['Chicken Caesar Salad',380]]],
+  ['Special menu',[['Cold Cut & Cheese Platter',580],['Filet Mignon',890],['SSGV (Glamping) Steak',950]]]],
+ side:[['Appetizers',[['French Fries',280],['Dynamite Sticks',280],['Mozzarella Sticks',280],['Hot Wings',280],['Buffalo Tofu (vegan)',280],['Calamari',350],['Shrimp Tempura',350]]],
+  ['Soup (with sourdough bread)',[['Tomato Soup',250],['Chicken Corn Soup',270],['Vegetable Soup (vegan)',270],['Roasted Pumpkin Soup',270],['Lomi',280]]]],
+ share:[['Sharing plates',[['Pancit Canton Guisado',380],['Bihon Guisado',380],['Sweet & Sour Meatballs',390],['Pinakbet with Pork & Shrimp Paste',395],['Chopsuey Guisado',420],['Pork Sinigang',450],['Shrimp Sinigang',450],['Chicken Adobo (thigh)',460],['Chicken Halang-Halang sa Gata (Sangkutsa)',465],['Chili Garlic Shrimp',470],['Chicken Curry (thigh)',470],['Buttered Crispy Chicken',480],['Garlic Buttered Shrimp',480],['Bistek Tagalog',490],['Beef Bulalo',520],['Garlic Butter Crab',550],['Beef Pochero',550],['Crispy Pata',820],['Patatim',850]]],
+  ['Bilao (group sets)',[['Family Forever bilao (4 pax)',1799],['Barkada ni Bai bilao (6-8 pax)',3499],['We Love Seafood bilao (6-8 pax)',3999],["Let's Eat as a Team bilao (10-12 pax)",4999]]]],
+ dessert:[['Desserts',[['Chocolate Chip Cookies',70],['Russian Tea Cake (2 pcs)',70],['Crinkle (2 pcs)',70],['Cinnamon Roll',100],['Apple Cinnamon Pie (slice)',150],['Vegan Chocolate Cake (slice)',190],['Classic Cheesecake (slice)',190],['Blueberry Cheesecake (slice)',220]]]]};
+const MENUS={drift:MENU_DRIFT,maitai:MENU_MAITAI,hidden:MENU_HIDDEN,bitaog:MENU_BITAOG};
 const OTs=r=>OT.filter(t=>MENUS[r]&&MENUS[r][t]);
-const OT=['main','side','extra','drink','dessert'];
-const OLAB={main:'Main',side:'Starter',extra:'Rice/add-on',drink:'Drink',dessert:'Dessert'};
-const OPH={main:'Pick a main',side:'Starter (optional)',extra:'Rice or add-on (optional)',drink:'Pick a drink',dessert:'Dessert (optional)'};
-const OREV={Main:'main',Starter:'side',Side:'side','Rice/add-on':'extra',Drink:'drink',Dessert:'dessert'};
+const OT=['main','side','extra','share','drink','dessert'];
+const OLAB={main:'Main',side:'Starter',share:'For sharing',extra:'Rice/add-on',drink:'Drink',dessert:'Dessert'};
+const OPH={main:'Pick a main',side:'Starter (optional)',share:'Sharing plate or bilao (optional)',extra:'Rice or add-on (optional)',drink:'Pick a drink',dessert:'Dessert (optional)'};
+const OREV={Main:'main',Starter:'side','For sharing':'share',Side:'side','Rice/add-on':'extra',Drink:'drink',Dessert:'dessert'};
 const opeso=n=>'₱'+Number(n).toLocaleString('en-US');
 const priceOf=(n,r)=>{const M=MENUS[r]||{};for(const t in M)for(const[,g] of M[t])for(const[x,p] of g)if(x===n)return p;return 0};
 const orderSum=(o,r)=>OTs(r).reduce((a,t)=>a+priceOf(o[t],r),0);
-function parseOrder(s){const o={main:'',side:'',extra:'',drink:'',dessert:'',notes:''};if(!s)return o;
+function parseOrder(s){const o={main:'',side:'',extra:'',share:'',drink:'',dessert:'',notes:''};if(!s)return o;
  const nm=s.indexOf('Notes: ');let head=s,notes='';if(nm>=0){head=s.slice(0,nm);notes=s.slice(nm+7)}
- head.split(' | ').forEach(p=>{const m=p.match(/^(Main|Starter|Side|Rice\/add-on|Drink|Dessert): (.*)$/);if(m)o[OREV[m[1]]]=m[2].trim()});o.notes=notes.trim();return o}
+ head.split(' | ').forEach(p=>{const m=p.match(/^(Main|Starter|Side|For sharing|Rice\/add-on|Drink|Dessert): (.*)$/);if(m)o[OREV[m[1]]]=m[2].trim()});o.notes=notes.trim();return o}
 function fmtOrder(o){const a=OT.filter(t=>o[t]).map(t=>OLAB[t]+': '+o[t]);if(o.notes)a.push('Notes: '+o.notes);return a.join(' | ')}
 const orderOpen=new Set(),orderDraft={};
 function optHTML(t,sel,r){return `<option value="">${OPH[t]}</option>`+MENUS[r][t].map(([g,items])=>`<optgroup label="${esc(g)}">${items.map(([n,p])=>`<option value="${esc(n)}"${n===sel?' selected':''}>${esc(n)}${p?' · ₱'+p:''}</option>`).join('')}</optgroup>`).join('')}
