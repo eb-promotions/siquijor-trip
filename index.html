@@ -336,11 +336,11 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const P10=['Dave','Daph','Drazen','Gayle','Joseph','Kew','Loi','Mike','Vincent'],P12=['April','Clark',...P10];
 const ORESTS={
  drift:{name:'Drift',when:'Fri Dec 11, 11:30 AM',pax:9,people:P10.filter(n=>n!=='Dave'&&n!=='Daph'),menu:true,shared:false,key:n=>'order-'+n.toLowerCase(),menuUrl:'https://www.soluna.ph/drift',info:'Individual plates only, no shared meals. April and Clark aren\'t at this lunch, and Dave and Daph aren\'t pre-ordering.'},
- hidden:{name:'Hidden Valley',when:'Sat Dec 12, 11:35 AM',people:P12,shared:true},
- dolce:{name:'Dolce Amore',when:'Sat Dec 12, 7:00 PM',people:P12,shared:true},
- lacan:{name:'LA Canopée',when:'Sun Dec 13, 11:45 AM',people:P12,shared:true},
- runik:{name:'RUNIK',when:'Sun Dec 13, 4:30 PM',people:P12,shared:true},
- bitaog:{name:'Bitaog',when:'Sun Dec 13, 6:15 PM',people:P12,shared:true}};
+ hidden:{name:'Hidden Valley',gmenu:'Hidden Valley Bar and Resto Siquijor menu',when:'Sat Dec 12, 11:35 AM',people:P12,shared:true},
+ dolce:{name:'Dolce Amore',gmenu:'Dolce Amore Italian Restaurant Siquijor menu',when:'Sat Dec 12, 7:00 PM',people:P12,shared:true},
+ lacan:{name:'LA Canopée',gmenu:'LA Canopee Bar and Restaurant Siquijor menu',when:'Sun Dec 13, 11:45 AM',people:P12,shared:true},
+ runik:{name:'RUNIK',gmenu:'RUNIK Beach Club Siquijor menu',when:'Sun Dec 13, 4:30 PM',people:P12,shared:true},
+ bitaog:{name:'Bitaog',gmenu:'Bitaog Restaurant Solangon Siquijor menu',when:'Sun Dec 13, 6:15 PM',people:P12,shared:true}};
 const okey=(r,n)=>ORESTS[r].key?ORESTS[r].key(n):'order-'+r+'-'+n.toLowerCase();
 const tkey=r=>'order-'+r+'-table';
 const MENU={
@@ -396,7 +396,7 @@ function orderPanelHTML(r){const R=ORESTS[r];if(!API)return'';
   sum=Object.keys(cnt).length?`<ul>${Object.entries(cnt).map(([x,c])=>`<li><span>${c}x ${esc(x)}</span><b>${priceOf(x)?'₱'+(priceOf(x)*c).toLocaleString('en-US'):''}</b></li>`).join('')}</ul><h4>Per person</h4><ul>${per.map(([n,t])=>`<li><span>${esc(n)}</span><b>${opeso(t)}</b></li>`).join('')}<li class="tot"><span>Total for everything</span><b>${opeso(tot)}</b></li></ul><p class="small" style="margin:0 0 10px">Menu prices only. Any service charge is on top.</p>`:''}
  const any=inN||(R.shared&&noteOf(tk));
  return `<details class="opanel" data-o="${pid}"${orderOpen.has(pid)?' open':''}><summary><span class="otitle"><b>Pre-order for ${esc(R.name)}</b><span class="small osub">${inN>=R.people.length?'Everyone is in. Tap to check or copy the order.':'Please fill in your pre-order. Tap to open.'}</span></span><span class="pill${inN>=R.people.length?' ok':''}">${inN} of ${R.people.length} in</span></summary><div class="obody">
- <p class="small" style="margin:0 0 8px">Add your order so ${esc(R.name)} can prep before we arrive. Everyone can see and edit these.${R.info?' '+esc(R.info):''}</p>${R.menuUrl?`<a class="menulink" href="${R.menuUrl}" target="_blank" rel="noopener">View ${esc(R.name)} menu ↗</a>`:''}${people}${shared}
+ <p class="small" style="margin:0 0 8px">Add your order so ${esc(R.name)} can prep before we arrive. Everyone can see and edit these.${R.info?' '+esc(R.info):''}</p>${R.menuUrl?`<a class="menulink" href="${R.menuUrl}" target="_blank" rel="noopener">View ${esc(R.name)} menu ↗</a>`:R.gmenu?`<a class="menulink" href="https://www.google.com/search?q=${encodeURIComponent(R.gmenu)}" target="_blank" rel="noopener">See ${esc(R.name)} menu on Google ↗</a><p class="small" style="margin:0 0 10px">Google's menu photos and prices are from customers, so they may be old.</p>`:''}${people}${shared}
  <div class="osum"><h4>Order so far</h4>${any?sum+`<button type="button" class="nsave" data-ocopy="${r}">Copy order to send ${esc(R.name)}</button><span class="small" data-ocmsg="${r}"></span>`:'<p class="small" style="margin:0">No orders yet.</p>'}</div></div></details>`}
 function renderOrders(){document.querySelectorAll('.ordbox[data-rest]').forEach(box=>{const ae=document.activeElement;if(ae&&box.contains(ae)&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName))return;box.innerHTML=orderPanelHTML(box.dataset.rest)});growAll()}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.o){d.open?orderOpen.add(d.dataset.o):orderOpen.delete(d.dataset.o)}},true);
